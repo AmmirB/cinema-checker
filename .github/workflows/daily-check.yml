@@ -12,4 +12,5 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install requests curl_cffi brotli
       - run: python diag.py
-      - run: curl -sS -o /dev/null -w "plain curl: %{http_code}\n" https://princecharlescinema.com/whats-on/ || true
+      - run: |
+          curl -sS -o /dev/null -w "plain curl %{http_code}\n" https://princecharlescinema.com/whats-on/ || true
